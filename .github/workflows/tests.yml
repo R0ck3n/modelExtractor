@@ -38,7 +38,8 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Installer uv
-        uses: astral-sh/setup-uv@v10
+        # setup-uv ne publie pas d'étiquette « v10 » : il faut la version complète.
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           # Garde les paquets téléchargés d'un lancement à l'autre :
           # PyTorch (~2,5 Go) n'est téléchargé qu'une fois.

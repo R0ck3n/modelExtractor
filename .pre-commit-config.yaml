@@ -1,0 +1,55 @@
+# Contrôles lancés automatiquement à chaque `git commit`.
+#
+# Installation (une fois par clone) :   uv run --directory service pre-commit install
+# Lancer à la main sur tout le dépôt :  uv run --directory service pre-commit run --all-files
+# Mettre à jour les versions :          uv run --directory service pre-commit autoupdate
+#
+# Un contrôle qui corrige un fichier (mise en forme, fin de ligne) fait échouer
+# le commit : relire la correction, refaire `git add`, puis recommiter.
+
+# Les maquettes HTML exportées ne sont pas retouchées.
+exclude: ^docs/artefacts/
+
+repos:
+  # Hygiène des fichiers, tous langages confondus.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace        # espaces en fin de ligne
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer          # une seule fin de ligne en fin de fichier
+      - id: check-yaml                 # YAML valide (workflows GitHub)
+      - id: check-toml                 # TOML valide (pyproject.toml)
+      - id: check-merge-conflict       # marqueurs <<<<<<< oubliés
+      - id: check-added-large-files    # pas de modèle ni de .stl de 50 Mo par erreur
+        args: [--maxkb=1024]
+      - id: mixed-line-ending          # LF partout (voir .gitattributes)
+        args: [--fix=lf]
+
+  # Python : lint (avec corrections automatiques) puis mise en forme.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+        files: ^service/
+      - id: ruff-format
+        files: ^service/
+
+  # uv.lock doit rester d'accord avec pyproject.toml.
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.14.0
+    hooks:
+      - id: uv-lock
+        files: ^service/(pyproject\.toml|uv\.lock)$
+        args: [--project, service]
+
+  # Tests rapides du service (les tests gpu restent exclus).
+  - repo: local
+    hooks:
+      - id: pytest-service
+        name: tests du service (hors gpu)
+        entry: uv run --directory service pytest -q
+        language: system
+        files: ^service/
+        pass_filenames: false

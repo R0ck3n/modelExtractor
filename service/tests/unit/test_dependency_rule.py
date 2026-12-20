@@ -25,8 +25,7 @@ def is_forbidden(module_name: str, forbidden: tuple[str, ...]) -> bool:
     hence the check on the dot.
     """
     return any(
-        module_name == prefix or module_name.startswith(prefix + ".")
-        for prefix in forbidden
+        module_name == prefix or module_name.startswith(prefix + ".") for prefix in forbidden
     )
 
 
@@ -88,9 +87,7 @@ def test_is_forbidden_matches_package_and_submodules_only():
 
 def test_detects_every_import_form(tmp_path):
     (tmp_path / "bad.py").write_text(
-        "import numpy\n"
-        "import torch.nn as tnn\n"
-        "from PIL import Image\n",
+        "import numpy\nimport torch.nn as tnn\nfrom PIL import Image\n",
         encoding="utf-8",
     )
 
@@ -102,9 +99,7 @@ def test_detects_every_import_form(tmp_path):
 
 def test_ignores_comments_strings_and_relative_imports(tmp_path):
     (tmp_path / "clean.py").write_text(
-        "# import torch\n"
-        'text = "import torch"\n'
-        "from . import bases\n",
+        '# import torch\ntext = "import torch"\nfrom . import bases\n',
         encoding="utf-8",
     )
 

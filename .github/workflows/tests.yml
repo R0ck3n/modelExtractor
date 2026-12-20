@@ -51,5 +51,12 @@ jobs:
         # au lieu de le modifier en silence.
         run: uv sync --locked
 
+      # Mêmes contrôles que pre-commit : rattrape les commits faits sans lui
+      # (contributeur extérieur, git commit --no-verify).
+      - name: Vérifier le style (ruff)
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
       - name: Lancer les tests
         run: uv run pytest -v

@@ -36,7 +36,9 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "httpx>=0.29.0",
+    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
+    "ruff==0.17.8",
 ]
 
 # Configuration de pytest.
@@ -48,6 +50,25 @@ markers = [
     "gpu: nécessite une carte NVIDIA et les modèles IA téléchargés",
 ]
 addopts = "-m 'not gpu'"
+
+# Configuration de ruff (lint et mise en forme du code Python).
+# Même version dans .pre-commit-config.yaml et dans le groupe dev ci-dessus.
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# Code TripoSR recopié tel quel : on ne le retouche pas.
+extend-exclude = ["vendor"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # style PEP 8
+    "F",       # erreurs probables : import inutilisé, variable inconnue
+    "I",       # ordre des imports
+    "UP",      # syntaxe Python moderne
+    "B",       # pièges courants (argument par défaut mutable...)
+    "SIM",     # simplifications
+    "N",       # conventions de nommage
+]
 
 # Serveur de PyTorch avec CUDA 12.4.
 # explicit = true : seuls les paquets qui le demandent viennent d'ici,

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Modèle 3D</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #15171C; color: #E8EAED; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2A2E37; background: #1B1E24">
+    <div style="font-weight: 700; font-size: 16px">modelExtractor</div>
+    <nav aria-label="Navigation" style="display: flex; gap: 8px; font-size: 13px; align-items: center">
+      <span style="padding: 6px 12px; border-radius: 999px; color: #9AA0AA">1 Photo</span>
+      <span style="padding: 6px 12px; border-radius: 999px; color: #9AA0AA">2 Détourage</span>
+      <span style="padding: 6px 12px; border-radius: 999px; background: #5B9BFF; color: #0E1420; font-weight: 600">3 Modèle 3D</span>
+      <span style="padding: 6px 12px; border-radius: 999px; color: #9AA0AA">4 Export</span>
+      <span style="width: 1px; height: 20px; background: #3A404C; margin: 0 6px"></span>
+      <a href="Socles.dc.html" style="padding: 6px 12px; border-radius: 999px; color: #9AA0AA; text-decoration: none">Socles</a>
+    </nav>
+    <button style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #3A404C; background: transparent; color: #E8EAED; font: inherit; font-size: 13px">Nouvelle photo</button>
+  </header>
+  <div style="flex: 1; display: flex; min-height: 0">
+    <main style="flex: 1; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="flex: 1; position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #2A2E37; background: radial-gradient(circle at 50% 45%, #2A2F3A, #181B21 70%); display: flex; align-items: center; justify-content: center">
+        <svg width="420" height="440" viewBox="0 0 420 440" role="img" aria-label="Aperçu 3D du mug généré, en rotation libre">
+          <ellipse cx="200" cy="390" rx="150" ry="22" fill="#0E1015" opacity="0.7"></ellipse>
+          <path d="M80 90v240c0 30 50 50 120 50s120-20 120-50V90" fill="#C9763E"></path>
+          <path d="M80 90v240c0 30 50 50 120 50V90z" fill="#B0642F"></path>
+          <ellipse cx="200" cy="90" rx="120" ry="34" fill="#E09A62"></ellipse>
+          <ellipse cx="200" cy="92" rx="102" ry="26" fill="#6B3818"></ellipse>
+          <path d="M320 150c50 0 70 30 70 70s-20 70-70 70" fill="none" stroke="#B0642F" stroke-width="26"></path>
+        </svg>
+        <div style="position: absolute; left: 16px; bottom: 16px; padding: 8px 12px; border-radius: 8px; background: rgba(21,23,28,0.85); font-size: 12px; color: #B4B9C2">Glisser pour tourner · molette pour zoomer</div>
+        <div style="position: absolute; right: 16px; top: 16px; display: flex; gap: 8px">
+          <button style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A404C; background: rgba(21,23,28,0.85); color: #E8EAED; font: inherit; font-size: 12px">Fil de fer</button>
+          <button style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #3A404C; background: rgba(21,23,28,0.85); color: #E8EAED; font: inherit; font-size: 12px">Recentrer</button>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <button style="height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #3A404C; background: transparent; color: #E8EAED; font: inherit; font-size: 14px">← Retoucher le masque</button>
+        <button style="height: 44px; padding: 0 22px; border-radius: 10px; border: none; background: #5B9BFF; color: #0E1420; font: inherit; font-weight: 600; font-size: 14px">Exporter →</button>
+      </div>
+    </main>
+    <aside aria-label="Génération" style="width: 300px; box-sizing: border-box; padding: 24px; border-left: 1px solid #2A2E37; background: #1B1E24; display: flex; flex-direction: column; gap: 24px; font-size: 14px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 12px; color: #9AA0AA; text-transform: uppercase; letter-spacing: 0.6px">Moteur</div>
+        <div style="padding: 12px; border-radius: 10px; border: 1px solid #3A404C; background: #15171C"><strong>TripoSR</strong><br><span style="font-size: 12px; color: #B4B9C2">quelques secondes · couleurs par sommet</span></div>
+        <div style="font-size: 12px; color: #9AA0AA">Choix Rapide / Qualité prévu en v1.1</div>
+        <button style="height: 44px; border-radius: 10px; border: 1px solid #3A404C; background: transparent; color: #E8EAED; font: inherit; font-size: 14px">Régénérer</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 12px; color: #9AA0AA; text-transform: uppercase; letter-spacing: 0.6px">Pendant la génération</div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #B4B9C2">
+          <div style="display: flex; justify-content: space-between"><span>Préparation de l'image</span><span style="color: #4CC38A">fait</span></div>
+          <div style="display: flex; justify-content: space-between"><span>Chargement du modèle</span><span style="color: #4CC38A">fait</span></div>
+          <div style="display: flex; justify-content: space-between"><span>Reconstruction 3D</span><span style="color: #8AB4FF">en cours</span></div>
+          <div style="display: flex; justify-content: space-between"><span>Maillage et couleurs</span><span>à venir</span></div>
+        </div>
+        <div style="height: 6px; border-radius: 3px; background: #2A2E37"><div style="width: 60%; height: 6px; border-radius: 3px; background: #5B9BFF"></div></div>
+        <button style="height: 40px; border-radius: 10px; border: 1px solid #3A404C; background: transparent; color: #E8EAED; font: inherit; font-size: 13px">Annuler</button>
+      </div>
+      <div style="margin-top: auto; padding: 12px 14px; border-radius: 10px; background: #15171C; border: 1px solid #2A2E37; font-size: 13px; color: #B4B9C2; line-height: 1.5">L'arrière de l'objet est deviné par l'IA : vérifie-le en tournant le modèle.</div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

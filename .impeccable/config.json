@@ -1,0 +1,59 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/artefacts/parcours/project/Main.dc.html"
+        ],
+        "createdAt": "2026-12-13T16:08:53.160Z",
+        "reason": "Claude: flagged containers center their content in a fixed-height box (drop zone, app frame); text is not near any edge"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/artefacts/parcours/project/Retouche.dc.html"
+        ],
+        "createdAt": "2026-12-13T16:08:53.244Z",
+        "reason": "Claude: flagged containers center their content in a fixed-height box (drop zone, app frame); text is not near any edge"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/artefacts/parcours/project/Modele3D.dc.html"
+        ],
+        "createdAt": "2026-12-13T16:08:53.346Z",
+        "reason": "Claude: flagged containers center their content in a fixed-height box (drop zone, app frame); text is not near any edge"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/artefacts/parcours/project/Export.dc.html"
+        ],
+        "createdAt": "2026-12-13T16:08:53.430Z",
+        "reason": "Claude: flagged containers center their content in a fixed-height box (drop zone, app frame); text is not near any edge"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-13T16:08:53.538Z",
+        "reason": "Claude: lo-fi screen-flow wireframes for a personal project; typeface is not a design decision here"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/artefacts/parcours/project/Socles.dc.html"
+        ],
+        "createdAt": "2026-12-13T17:51:47.117Z",
+        "reason": "Claude: L17 is the fixed-size app frame root; header, asides and main inside it all carry their own padding"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#8AB4FF}a:hover{color:#B5CEFF}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #15171C; color: #E8EAED; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <header style="height: 56px; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2A2E37; background: #1B1E24">
+    <div style="font-weight: 700; font-size: 16px; letter-spacing: 0.2px">modelExtractor</div>
+    <nav aria-label="Navigation" style="display: flex; gap: 8px; font-size: 13px; align-items: center">
+      <span style="padding: 6px 12px; border-radius: 999px; background: #5B9BFF; color: #0E1420; font-weight: 600">1 Photo</span>
+      <span style="padding: 6px 12px; border-radius: 999px; color: #9AA0AA">2 Détourage</span>
+      <span style="padding: 6px 12px; border-radius: 999px; color: #9AA0AA">3 Modèle 3D</span>
+      <span style="padding: 6px 12px; border-radius: 999px; color: #9AA0AA">4 Export</span>
+      <span style="width: 1px; height: 20px; background: #3A404C; margin: 0 6px"></span>
+      <a href="Socles.dc.html" style="padding: 6px 12px; border-radius: 999px; color: #9AA0AA; text-decoration: none">Socles</a>
+    </nav>
+    <div style="width: 132px"></div>
+  </header>
+  <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px">
+    <div style="width: 720px; display: flex; flex-direction: column; gap: 24px; align-items: center">
+      <h1 style="margin: 0; font-size: 32px; font-weight: 700; text-align: center">D'une photo à un objet imprimable</h1>
+      <p style="margin: 0; font-size: 16px; color: #B4B9C2; text-align: center; line-height: 1.5">Dépose la photo d'un objet bien éclairé, sur un fond simple. Le détourage démarre tout seul.</p>
+      <div style="width: 100%; height: 320px; box-sizing: border-box; border: 2px dashed #3A404C; border-radius: 16px; background: #1B1E24; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#5B9BFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+        <div style="font-size: 18px; font-weight: 600">Glisse ta photo ici</div>
+        <div style="font-size: 13px; color: #9AA0AA">JPG, PNG ou WebP</div>
+        <button style="height: 44px; padding: 0 20px; border-radius: 10px; border: none; background: #5B9BFF; color: #0E1420; font: inherit; font-weight: 600; font-size: 14px">Choisir une photo</button>
+      </div>
+      <div style="width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; font-size: 13px; color: #B4B9C2">
+        <div style="padding: 14px 16px; border-radius: 10px; background: #1B1E24; border: 1px solid #2A2E37"><strong style="color: #E8EAED">Un seul objet</strong><br>centré, entier dans le cadre</div>
+        <div style="padding: 14px 16px; border-radius: 10px; background: #1B1E24; border: 1px solid #2A2E37"><strong style="color: #E8EAED">Fond uni</strong><br>le détourage sera plus net</div>
+        <div style="padding: 14px 16px; border-radius: 10px; background: #1B1E24; border: 1px solid #2A2E37"><strong style="color: #E8EAED">Vue de trois quarts</strong><br>donne plus de volume</div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

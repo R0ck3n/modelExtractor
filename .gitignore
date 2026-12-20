@@ -1,0 +1,40 @@
+# --- Python (service/) ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Fichiers produits par la ligne de commande
+service/sorties/
+
+# Modèles 3D générés : jamais versionnés, sauf les fichiers de référence des tests
+*.stl
+*.3mf
+*.glb
+!**/tests/**/*.stl
+!**/tests/**/*.3mf
+!**/tests/**/*.glb
+
+# Poids des modèles IA (téléchargés depuis Hugging Face, plusieurs Go)
+*.ckpt
+*.safetensors
+*.pth
+
+# --- Node / Electron (app/, étape 2) ---
+node_modules/
+app/out/
+app/dist/
+app/release/
+
+# --- Secrets et réglages locaux ---
+.env
+.env.*
+!.env.example
+
+# --- Système et éditeurs ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

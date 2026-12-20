@@ -25,9 +25,40 @@ Le projet prendra plus de temps ainsi, et c'est voulu.
 
 **Conception :** [docs/conception.md](../../conception.md). Lire §3, §5, §5 bis, §6 (Écran 4, Section Socles), §7, §8 bis avant toute tâche.
 
+## Langue du code (décision du 20/12/2026)
+
+**Tout le code est en anglais** : dossiers, fichiers, classes, fonctions, variables, tests. Les textes affichés à l'utilisateur (messages d'erreur de l'API et de la CLI, interface) restent en **français**. Les noms français utilisés plus bas dans ce plan se traduisent ainsi :
+
+| Dans le plan | Dans le code |
+|---|---|
+| `domaine/`, `adaptateurs/entrants/`, `adaptateurs/sortants/` | `domain/`, `adapters/inbound/`, `adapters/outbound/` |
+| `socles.py`, `impression.py`, `parties_fines.py`, `rapport.py`, `travailleur.py` | `bases.py`, `printing.py`, `thin_parts.py`, `report.py`, `worker.py` |
+| `Detoureur.detourer`, `Generateur3D.generer`, `Exporteur.exporter`, `InfoGPU.lire` | `BackgroundRemover.remove`, `MeshGenerator.generate`, `Exporter.export`, `GpuInfo.read` |
+| `EtatGPU(disponible, nom, vram_go, pilote)` | `GpuStatus(available, name, vram_gb, driver)` |
+| `Profil` (`FILAMENT`, `RESINE`, `seuil_fin_mm`) | `PrinterProfile` (`FILAMENT`, `RESIN`, `thin_threshold_mm`) |
+| `Socle`, `FormeSocle` (`DISQUE`, `RECTANGLE`, `HEXAGONE`) | `Base`, `BaseShape` (`DISC`, `RECTANGLE`, `HEXAGON`) |
+| champs de `Socle` : `largeur_mm`, `profondeur_mm`, `rayon_coins_mm`, `epaisseur_mm`, `chanfrein`, `libelle` | `width_mm`, `depth_mm`, `corner_radius_mm`, `thickness_mm`, `chamfer`, `label` |
+| `Axe`, `OptionsImpression` (`hauteur_mm`, `profil`, `quarts_de_tour`, `coupe_a_plat`, `socle`, `reparer`) | `Axis`, `PrintOptions` (`height_mm`, `profile`, `quarter_turns`, `flat_cut`, `base`, `repair`) |
+| `Conformite(conforme, depassement_mm)` | `BaseFit(fits, overflow_mm)` |
+| `Rapport(etanche, dimensions_mm, nb_triangles, zones_fines, conformite_socle)` | `Report(watertight, dimensions_mm, triangle_count, thin_zones, base_fit)` |
+| `ResultatImpression(maillage, faces_fines, rapport)` | `PrintResult(mesh, thin_faces, report)` |
+| `FormatExport` (`STL`, `TROIS_MF`, `GLB`) | `ExportFormat` (`STL`, `THREE_MF`, `GLB`) |
+| `MasqueVide`, `SocleNonConforme`, `GenerationEnCours` | `EmptyMaskError`, `BaseOverflowError`, `GenerationInProgressError` |
+| `composer_rgba`, `construire_socle`, `contour_superieur` | `compose_rgba`, `build_base`, `top_outline` |
+| `orienter`, `reparer`, `mettre_a_l_echelle`, `couper_a_plat` | `orient`, `repair`, `scale_to_height`, `cut_flat` |
+| `empreinte_au_sol`, `verifier_conformite`, `souder_sur_socle` | `ground_footprint`, `check_base_fit`, `weld_to_base` |
+| `detecter_faces_fines`, `compter_zones`, `etablir_rapport`, `preparer_impression` | `find_thin_faces`, `count_zones`, `build_report`, `prepare_for_print` |
+| `Travailleur` (`detourer`, `lancer_generation`, `etat`, `resultat`, `annuler`, `arreter`), `EtatTache` | `Worker` (`remove_background`, `start_generation`, `status`, `result`, `cancel`, `stop`), `TaskStatus` |
+| `charger_photo`, `masque_en_png`, `png_en_masque` | `load_photo`, `mask_to_png`, `png_to_mask` |
+| classes d'adaptateurs : `DetoureurBiRefNet`, `GenerateurTripoSR`, `ExporteurTrimesh`, `InfoGPUNvidia` | `BiRefNetRemover`, `TripoSRGenerator`, `TrimeshExporter`, `NvidiaGpuInfo` |
+| `fabrique_reelle`, `creer_service`, `creer_app` | `real_factory`, `create_service`, `create_app` |
+| test `imports_interdits`, `DOSSIER_DOMAINE`, `INTERDITS` | `forbidden_imports`, `DOMAIN_DIR`, `FORBIDDEN` |
+
+Les routes HTTP passent aussi en anglais (`/status`, `/background-removal`, `/generations`, `/preview`, `/export`, `/bases/export`) et les options JSON reprennent les noms de champs anglais. Les valeurs d'énumération JSON sont en minuscules (`"filament"`, `"disc"`, `"x"`).
+
 ## Contraintes globales
 
-- Python **3.12**, celui déjà présent sur le poste, à essayer en premier (choix de l'utilisateur, 20/12/2026). C'est le Python de **MSYS2** (terminal UCRT64), pas le Python officiel de python.org. Si `uv` le refuse, ou si les paquets PyTorch CUDA ne s'installent pas dessus, repli sur un Python officiel géré par `uv` (`uv python install 3.12`). `requires-python = ">=3.11,<3.13"` accepte les deux versions.
+- Python **3.12**, celui déjà présent sur le poste, à essayer en premier (choix de l'utilisateur, 20/12/2026). C'est le **Python officiel de python.org** (3.12.10, dans `AppData\Local\Programs\Python\Python312`), vérifié le 20/12/2026 ; il était seulement appelé depuis un terminal MSYS2. Si les paquets PyTorch CUDA posent malgré tout problème, repli sur un Python géré par `uv` (`uv python install 3.12`). `requires-python = ">=3.11,<3.13"` accepte les deux versions.
 - PyTorch **2.5.1**, roues **cu124** depuis `https://download.pytorch.org/whl/cu124`. Tout est épinglé dans `uv.lock`.
 - **Aucune dépendance à compiler** (extension CUDA, MSVC) : le poste d'un ami n'a ni Visual Studio ni CUDA Toolkit. En particulier, pas de `torchmcubes`.
 - Le cœur `src/model_extractor/domaine/` n'importe ni `torch`, ni `transformers`, ni `fastapi`, ni `PIL`, ni `model_extractor.adaptateurs`. Il peut importer `numpy`, `trimesh`, `manifold3d`, `shapely`.

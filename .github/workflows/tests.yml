@@ -1,0 +1,55 @@
+# Lance les tests du service Python sur GitHub.
+#
+# Quand : à chaque pull request vers develop ou main, et à chaque push sur
+# develop ou main (donc après chaque fusion).
+#
+# Les runners GitHub n'ont pas de carte NVIDIA : les tests marqués "gpu"
+# sont exclus, comme en local (addopts dans service/pyproject.toml).
+
+name: Tests
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+# Une nouvelle poussée sur la même PR annule le lancement précédent.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+# Le workflow lit le code, il n'a besoin d'aucun autre droit.
+permissions:
+  contents: read
+
+jobs:
+  service:
+    name: Service Python
+    # Windows, comme les PC sur lesquels l'application tournera.
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: service
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+
+      - name: Installer uv
+        # setup-uv ne publie pas d'étiquette « v10 » : il faut la version complète.
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          # Garde les paquets téléchargés d'un lancement à l'autre :
+          # PyTorch (~2,5 Go) n'est téléchargé qu'une fois.
+          enable-cache: true
+          cache-dependency-glob: service/uv.lock
+
+      - name: Installer Python et les dépendances
+        # --locked : échoue si uv.lock ne correspond plus à pyproject.toml,
+        # au lieu de le modifier en silence.
+        run: uv sync --locked
+
+      - name: Lancer les tests
+        run: uv run pytest -v
